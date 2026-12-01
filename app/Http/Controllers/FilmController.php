@@ -112,6 +112,16 @@ class FilmController extends Controller
             $title = "Listado de Pelis ordenadas por año (Nuevas a Antiguas)";                                                                
                                                                                                                                               
             return view('films.list', ["films" => $films, "title" => $title]);                                                                
-        }                           
+        }
+
+   
+    public function countFilms()
+    {
+        $films = FilmController::readFilms();
+        $total = count($films);
+        $title = "Total de Películas";
+
+        return view('counter', ["total" => $total, "title" => $title]);
+    }
 }
 
