@@ -30,3 +30,10 @@ Route::prefix('filmout')->group(function () {
         Route::get('countFilms', [FilmController::class, "countFilms"])->name('countFilms');
     });
 });
+
+Route::prefix('filmin')->group(function () {
+    // Ruta para añadir pelicula validando primero la URL
+    Route::middleware('url')->group(function () {
+        Route::post('createFilm', [FilmController::class, "createFilm"])->name('film');
+    });
+});
